@@ -1,5 +1,5 @@
 use iced::{
-    alignment, widget::{container, column, row, text, text_input, toggler, Space, scrollable},
+    alignment, widget::{container, column, row, text, text_input, toggler, slider, Space, scrollable},
     Alignment, Element, Length, theme,
 };
 use crate::app::Message;
@@ -17,6 +17,10 @@ pub fn view<'a>(
     performance_mode: bool,
     global_icmp: bool,
     enable_customization: bool,
+    allow_multiple_access_to_same_host: bool,
+    enable_auto_update: bool,
+    terminal_font_size: u8,
+    debug_mode: bool,
 ) -> Element<'a, Message> {
     // Título
     let title = row![
@@ -60,6 +64,34 @@ pub fn view<'a>(
                     Message::SettingsCustomizationToggled,
                 ).width(Length::Shrink)
             ].align_items(Alignment::Center),
+            Space::with_height(16),
+            row![
+                column![
+                    text("Atualização automática").size(16),
+                    text("Habilita a verificação e instalação automática de atualizações em segundo plano. É recomendável deixar ativado para correções de bugs e melhorias de segurança.")
+                        .size(12)
+                        .style(theme::Text::Color(MUTED)),
+                ].width(Length::Fill),
+                toggler(
+                    "".to_string(),
+                    enable_auto_update,
+                    Message::SettingsAutoUpdateToggled,
+                ).width(Length::Shrink)
+            ].align_items(Alignment::Center),
+            Space::with_height(16),
+            row![
+                column![
+                    text("Modo Debug").size(16),
+                    text("Abre um terminal auxiliar com logs detalhados de conexão SSH e eventos internos. Requer reiniciar o RusTTY para aplicar.")
+                        .size(12)
+                        .style(theme::Text::Color(MUTED)),
+                ].width(Length::Fill),
+                toggler(
+                    "".to_string(),
+                    debug_mode,
+                    Message::SettingsDebugModeToggled,
+                ).width(Length::Shrink)
+            ].align_items(Alignment::Center),
         ]
         .spacing(8)
     )
@@ -90,6 +122,16 @@ pub fn view<'a>(
     ]
     .align_items(Alignment::Center);
 
+    let font_size_row = row![
+        text("Tamanho da fonte").size(16),
+        Space::with_width(Length::Fill),
+        slider(1.0..=22.0, terminal_font_size as f32, |val| Message::SettingsTerminalFontSizeChanged(val as u8))
+            .width(Length::Fixed(120.0)),
+        Space::with_width(12),
+        text(format!("{}", terminal_font_size)).size(14).width(Length::Fixed(24.0)),
+    ]
+    .align_items(Alignment::Center);
+
     let palette_key_row = row![
         text("Tecla do Command Palette (Ctrl + Tecla)").size(16),
         Space::with_width(Length::Fill),
@@ -109,6 +151,11 @@ pub fn view<'a>(
             Space::with_height(16),
             scroll_lines_row,
             text("Define a quantidade de linhas puladas a cada rotação do scroll do mouse no terminal.")
+                .size(12)
+                .style(theme::Text::Color(MUTED)),
+            Space::with_height(16),
+            font_size_row,
+            text("Tamanho da fonte do terminal de conexões SSH.")
                 .size(12)
                 .style(theme::Text::Color(MUTED)),
             Space::with_height(16),
@@ -141,6 +188,20 @@ pub fn view<'a>(
                     Message::SettingsGlobalIcmpToggled,
                 ).width(Length::Shrink)
             ].align_items(Alignment::Center),
+            Space::with_height(16),
+            row![
+                column![
+                    text("Permitir acesso múltiplo ao mesmo host").size(16),
+                    text("Quando ativado, permite abrir várias sessões SSH simultâneas para o mesmo host salvo.")
+                        .size(12)
+                        .style(theme::Text::Color(MUTED)),
+                ].width(Length::Fill),
+                toggler(
+                    "".to_string(),
+                    allow_multiple_access_to_same_host,
+                    Message::SettingsAllowMultipleAccessToggled,
+                ).width(Length::Shrink)
+            ].align_items(Alignment::Center),
         ]
         .spacing(8)
     )
@@ -171,12 +232,12 @@ pub fn view<'a>(
                 row![
                     text("Versão do Cliente").size(16),
                     Space::with_width(Length::Fill),
-                    text("Beta v0.22").size(16).style(theme::Text::Color(MUTED)),
+                    text("Beta v1.0.0").size(16).style(theme::Text::Color(MUTED)),
                 ].align_items(Alignment::Center),
                 row![
                     text("Data da Versão").size(16),
                     Space::with_width(Length::Fill),
-                    text("01/08/2026").size(16).style(theme::Text::Color(MUTED)),
+                    text("28/08/2026").size(16).style(theme::Text::Color(MUTED)),
                 ].align_items(Alignment::Center),
                 row![
                     text("Licença").size(16),
@@ -191,12 +252,12 @@ pub fn view<'a>(
                 row![
                     text("Co-desenvolvedor").size(16),
                     Space::with_width(Length::Fill),
-                    text("N/A").size(16).style(theme::Text::Color(MUTED)),
+                    text(" ").size(16).style(theme::Text::Color(MUTED)),
                 ].align_items(Alignment::Center),
                 row![
                     text("Website").size(16),
                     Space::with_width(Length::Fill),
-                    text("byvitor.com.br").size(16).style(theme::Text::Color(MUTED)),
+                    text("byvitor.com.br/rustty").size(16).style(theme::Text::Color(MUTED)),
                 ].align_items(Alignment::Center),
             ]
             .spacing(12)

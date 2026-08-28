@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub static PERFORMANCE_MODE: AtomicBool = AtomicBool::new(false);
+pub static DEBUG_MODE: AtomicBool = AtomicBool::new(false);
 
 fn default_true() -> bool { true }
 
@@ -51,13 +52,26 @@ pub struct ClientConfig {
     /// Habilita ou desabilita o recurso de personalização.
     #[serde(default = "default_true")]
     pub enable_customization: bool,
+    /// Permite abrir múltiplas conexões para o mesmo host.
+    #[serde(default)]
+    pub allow_multiple_access_to_same_host: bool,
     /// Dados das personalizações criadas pelo usuário.
     #[serde(default)]
     pub customization_data: CustomizationConfig,
+    /// Habilita atualização automática do RusTTY.
+    #[serde(default = "default_true")]
+    pub enable_auto_update: bool,
+    /// Tamanho da fonte do terminal SSH
+    #[serde(default = "default_terminal_font_size")]
+    pub terminal_font_size: u8,
+    /// Modo debug: abre terminal de logging com informações detalhadas de conexão.
+    #[serde(default)]
+    pub debug_mode: bool,
 }
 
 fn default_scroll_lines() -> usize { 1 }
 fn default_command_palette_key() -> char { '.' }
+fn default_terminal_font_size() -> u8 { 14 }
 
 impl Default for ClientConfig {
     fn default() -> Self {
@@ -68,7 +82,11 @@ impl Default for ClientConfig {
             scroll_lines: 1,
             command_palette_key: '.',
             enable_customization: true,
+            allow_multiple_access_to_same_host: false,
             customization_data: CustomizationConfig::default(),
+            enable_auto_update: true,
+            terminal_font_size: 14,
+            debug_mode: false,
         }
     }
 }
@@ -104,5 +122,6 @@ pub fn load_client_config() -> ClientConfig {
     };
     
     PERFORMANCE_MODE.store(cfg.performance_mode, Ordering::Relaxed);
+    DEBUG_MODE.store(cfg.debug_mode, Ordering::Relaxed);
     cfg
 }

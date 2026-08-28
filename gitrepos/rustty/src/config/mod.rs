@@ -29,6 +29,15 @@ pub enum AuthType {
     None,
 }
 
+impl PartialEq for AuthType {
+    fn eq(&self, _other: &Self) -> bool {
+        // Implementação simplificada pois não usaremos PartialEq de forma estrita em AuthType,
+        // apenas para permitir o derive em BridgeProfile
+        false 
+    }
+}
+impl Eq for AuthType {}
+
 fn default_true() -> bool { true }
 
 /// Um perfil de host salvo
@@ -41,6 +50,32 @@ pub struct HostProfile {
     pub auth: AuthType,
     #[serde(default = "default_true")]
     pub enable_icmp: bool,
+    #[serde(default)]
+    pub bridge_id: Option<uuid::Uuid>,
+    /// Habilita algoritmos de key exchange legados (diffie-hellman-group1-sha1,
+    /// diffie-hellman-group14-sha1) para compatibilidade com servidores SSH antigos.
+    ///
+    /// # Segurança
+    /// DH-group1-SHA1 é criptograficamente fraco. Use apenas quando necessário.
+    #[serde(default)]
+    pub legacy_ssh: bool,
+}
+
+/// Um perfil de ponte (bridge) salva
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct BridgeProfile {
+    pub id: uuid::Uuid,
+    pub name: String,
+    pub address: String,
+    pub port: u16,
+    pub username: String,
+    pub auth: AuthType,
+}
+
+impl std::fmt::Display for BridgeProfile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
+    }
 }
 
 /// Representa um nó na árvore de pastas
@@ -57,6 +92,8 @@ pub enum ConfigNode {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AppConfig {
     pub root_nodes: Vec<ConfigNode>,
+    #[serde(default)]
+    pub bridges: Vec<BridgeProfile>,
     // Futuro: Configurações de UI (fonte, cores do terminal)
 }
 
@@ -64,6 +101,7 @@ impl Default for AppConfig {
     fn default() -> Self {
         Self {
             root_nodes: Vec::new(),
+            bridges: Vec::new(),
         }
     }
 }

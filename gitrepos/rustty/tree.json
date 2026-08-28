@@ -47,8 +47,28 @@
             "type": "file"
           },
           {
+            "name": "jump_host.md",
+            "path": "assets/documentations/jump_host.md",
+            "type": "file"
+          },
+          {
+            "name": "private_key_auth.md",
+            "path": "assets/documentations/private_key_auth.md",
+            "type": "file"
+          },
+          {
             "name": "security.md",
             "path": "assets/documentations/security.md",
+            "type": "file"
+          },
+          {
+            "name": "threat_model.md",
+            "path": "assets/documentations/threat_model.md",
+            "type": "file"
+          },
+          {
+            "name": "troubleshooting.md",
+            "path": "assets/documentations/troubleshooting.md",
             "type": "file"
           }
         ]
@@ -336,13 +356,13 @@
         "type": "dir",
         "children": [
           {
-            "name": "rustty_icon.ico",
-            "path": "assets/images/rustty_icon.ico",
+            "name": "iconv2.ico",
+            "path": "assets/images/iconv2.ico",
             "type": "file"
           },
           {
-            "name": "rustty_icon.png",
-            "path": "assets/images/rustty_icon.png",
+            "name": "iconv2.png",
+            "path": "assets/images/iconv2.png",
             "type": "file"
           }
         ]
@@ -473,6 +493,11 @@
         "type": "file"
       },
       {
+        "name": "debug.rs",
+        "path": "src/debug.rs",
+        "type": "file"
+      },
+      {
         "name": "main.rs",
         "path": "src/main.rs",
         "type": "file"
@@ -481,12 +506,22 @@
         "name": "terminal_app.rs",
         "path": "src/terminal_app.rs",
         "type": "file"
+      },
+      {
+        "name": "update.rs",
+        "path": "src/update.rs",
+        "type": "file"
       }
     ]
   },
   {
     "name": ".gitignore",
     "path": ".gitignore",
+    "type": "file"
+  },
+  {
+    "name": "auto_commit.bat",
+    "path": "auto_commit.bat",
     "type": "file"
   },
   {
@@ -517,6 +552,11 @@
   {
     "name": "stats.json",
     "path": "stats.json",
+    "type": "file"
+  },
+  {
+    "name": "test_update.rs",
+    "path": "test_update.rs",
     "type": "file"
   },
   {

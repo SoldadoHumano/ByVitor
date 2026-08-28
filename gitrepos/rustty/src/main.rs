@@ -11,19 +11,34 @@
 //! independentes sem exigir multi-janela no mesmo processo, contornando a
 //! limitação do Iced 0.12.
 
+#![windows_subsystem = "windows"]
+
 mod app;
 mod config;
+mod debug;
 mod net;
 mod terminal;
 mod terminal_app;
 mod ui;
+mod update;
 
 use iced::{Application, Settings};
 use app::RusTTYApp;
 use terminal_app::run_terminal;
 
 fn main() -> iced::Result {
+    // Carrega configurações do cliente para verificar debug_mode antes de qualquer operação
+    let _client_cfg = config::client::load_client_config();
+
+    // Inicializa logger debug (no-op se debug_mode == false)
+    debug::init_debug_logger();
+    debug_log!("INFO", "RusTTY iniciando...");
+
+    // Spawna terminal de debug se habilitado
+    debug::spawn_debug_terminal();
+
     let args: Vec<String> = std::env::args().collect();
+    debug_log!("INFO", "Args: {:?}", args);
 
     // Detecta modo terminal salvo: `rustty --terminal <host_name>`
     if let Some(pos) = args.iter().position(|a| a == "--terminal") {
@@ -44,6 +59,12 @@ fn main() -> iced::Result {
             user,
             pass,
         });
+    }
+
+    // Detecta modo bridge: `rustty --bridge-terminal <id>`
+    if let Some(pos) = args.iter().position(|a| a == "--bridge-terminal") {
+        let id_str = args.get(pos + 1).cloned().unwrap_or_default();
+        return run_terminal(terminal_app::TerminalInit::Bridge(id_str));
     }
 
     // Modo padrão: gerenciador de conexões

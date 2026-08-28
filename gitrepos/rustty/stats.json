@@ -1,21 +1,21 @@
 {
-  "totalLines": 12940,
+  "totalLines": 16785,
   "languages": {
     "TOML": {
-      "lines": 52,
-      "percentage": 0.401854714064915
+      "lines": 56,
+      "percentage": 0.33363121834971704
     },
     "Others": {
-      "lines": 6575,
-      "percentage": 50.811437403400305
+      "lines": 8406,
+      "percentage": 50.080428954423596
     },
     "Rust": {
-      "lines": 5765,
-      "percentage": 44.551777434312214
+      "lines": 7735,
+      "percentage": 46.08281203455466
     },
     "JSON": {
-      "lines": 548,
-      "percentage": 4.234930448222566
+      "lines": 588,
+      "percentage": 3.5031277926720286
     }
   }
 }
